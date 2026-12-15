@@ -18,7 +18,7 @@ describe('projectLabel', () => {
 
 describe('summary', () => {
   it('joins non-empty parts', () => {
-    expect(summary(['flux-lora', undefined, '', null, '1024×1024'])).toBe('flux-lora · 1024×1024');
+    expect(summary(['flux', undefined, '', null, '1024×1024'])).toBe('flux · 1024×1024');
   });
 
   it('uses the fallback when everything is empty', () => {

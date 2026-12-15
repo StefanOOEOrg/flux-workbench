@@ -132,14 +132,15 @@ file. Rules: `KEY=VALUE` lines, `#` comments, optional `export `, values may be 
 
 The parameter form shows one control per LoRA slot listed in `loras.json` (at most 5 entries).
 Which LoRA file a slot loads is decided by the render bridge on the GX10, so the `key` must be a
-request key the bridge knows (today `lora_strength` and `lora2`).
+request key the bridge knows, e.g. `lora_strength`. A bridge without LoRA support ignores these
+keys silently - leave out `loras.json` in that case.
 
 ```bash
 cp loras.example.json loras.json   # then edit labels, defaults and toggles
 ```
 
 `loras.json` is **not** committed (see `.gitignore`) — every machine keeps its own. Without the
-file the form shows "No LoRAs configured"; a broken file falls back to the two built-in slots and
+file the form has no LoRA group; a broken file falls back to the two built-in slots and
 shows a warning.
 
 ## Development

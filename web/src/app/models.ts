@@ -115,7 +115,7 @@ export interface DiffEntry {
   after?: unknown;
 }
 
-export const MODELS = ['qwen', 'flux', 'flux-lora'] as const;
+export const MODELS = ['qwen', 'flux'] as const;
 export const PRESETS = ['realistic', 'final', 'fast', 'anime'] as const;
 
 /**
@@ -187,7 +187,7 @@ export const SCHEDULERS = [
  *  LoRA values are NOT part of it any more: they come from `GET /api/config` (#34). */
 export const DEFAULT_REQUEST: RenderRequest = {
   prompt: 'A green car on the road in London',
-  model: 'flux-lora',
+  model: 'flux',
   preset: 'realistic',
   width: 1024,
   height: 1024,

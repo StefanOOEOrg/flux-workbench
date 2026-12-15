@@ -49,9 +49,7 @@ export type ParamGroup = 'model' | 'sampling' | 'fixes' | 'lora';
  * - lora: rendered from `loraViews()` (#43), one `.lora-row` per slot inside `<div class="lora">`.
  *   Each view already carries `value`, `on`, `disabled`, `testId` and `switchTestId`, so the
  *   template neither indexes into `store.form()` nor builds test ids itself.
- *   With an EMPTY list the group shows the hint
- *   `<p class="hint" data-testid="no-loras">No LoRAs configured</p>` instead of the grid
- *   (a fresh clone has no `loras.json`).
+ *   With an EMPTY list the whole group is not rendered (a fresh clone has no `loras.json`).
  *   Per row: `<div class="lora-row" [attr.data-testid]="'lora-row-' + view.key">` with two cells:
  *   1. `<span class="name">`: only when `view.toggle` a switch
  *      `[attr.data-testid]="view.switchTestId"` (checked = `view.on`,
@@ -60,7 +58,6 @@ export type ParamGroup = 'model' | 'sampling' | 'fixes' | 'lora';
  *      (0–2, step 0.05, `[value]="view.value ?? ''"`, `[attr.aria-label]="view.label"`,
  *      `[disabled]="view.disabled"`, input -> `setLoraStrength(view.key, value)`).
  *   Nothing in a row is rendered conditionally, so a row never disappears or moves.
- *   Hint "only with model “flux-lora”" below the grid.
  *   CSS: `.lora { display: grid; gap: 8px; }`, `.lora-row { display: grid;
  *   grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; }`,
  *   `.lora .name { display: flex; align-items: center; gap: 8px; white-space: nowrap; }`,
