@@ -199,7 +199,7 @@
         <textarea class="comment">Hires denoise 0.5 sharpens the reflections, but the bus looks slightly washed out. Next try: denoise 0.45, steps 36.</textarea>
         <details class="all" style="margin-top:16px"><summary><h2 style="display:inline">All settings ▸</h2></summary>
           <table>
-            <tr><td>model</td><td>flux-lora</td></tr>
+            <tr><td>model</td><td>flux</td></tr>
             <tr><td>preset</td><td>realistic</td></tr>
             <tr><td>width × height</td><td>1024 × 1024</td></tr>
             <tr class="changed"><td>steps</td><td>40</td></tr>
@@ -214,9 +214,9 @@
       <!-- Column 3: parameters, all groups collapsed by default (sampling open here for illustration) -->
       <section class="card">
         <div class="colhead"><h3>Parameter</h3><button class="ghost" title="Reset to defaults">↺ Defaults</button></div>
-        <details class="group"><summary><span class="t">Model & size</span><span class="sum">flux-lora · realistic · 1024²</span></summary>
+        <details class="group"><summary><span class="t">Model & size</span><span class="sum">flux · realistic · 1024²</span></summary>
           <div class="fields">
-            <label class="f"><span>Model</span><select><option>flux-lora</option></select></label>
+            <label class="f"><span>Model</span><select><option>flux</option></select></label>
             <label class="f"><span>Preset</span><select><option>realistic</option></select></label>
             <label class="f"><span>Width</span><input type="number" value="1024"></label>
             <label class="f"><span>Height</span><input type="number" value="1024"></label>
@@ -240,7 +240,6 @@
           <div class="fields"><label class="f wide"><span>LoRA 1 (0–2)</span><input type="number" value="0.2" step="0.05"></label></div>
           <div class="toggle" style="margin-top:10px"><span class="sw"></span> LoRA 2 (lora2)</div>
           <div class="sub fields"><label class="f"><span>Strength 0–2</span><input type="number" value="1.35" step="0.05"></label></div>
-          <div class="hint" style="margin-top:6px">only with model “flux-lora”</div>
         </details>
       </section>
 

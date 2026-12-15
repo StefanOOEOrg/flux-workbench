@@ -592,7 +592,7 @@ describe('ParamForm', () => {
     const form = fixture.componentInstance;
     store.loras.set(LORAS);
     store.form.set(store.defaultForm());
-    expect(form.groupSummary('model')).toBe('flux-lora · realistic · 1024×1024');
+    expect(form.groupSummary('model')).toBe('flux · realistic · 1024×1024');
     expect(form.groupSummary('sampling')).toBe('32 steps · g 1.8 · Seed random · dpmpp_2m · beta');
     expect(form.groupSummary('fixes')).toBe('Hires 1.5× · Face · Hand');
     expect(form.groupSummary('lora')).toBe('LoRA 1 0.2 · LoRA 2 1.35');
@@ -623,7 +623,7 @@ describe('ParamForm', () => {
       'group-lora',
     ]);
     expect(groups.every((g) => !g.open)).toBe(true);
-    expect(one('sum-model').textContent).toContain('flux-lora');
+    expect(one('sum-model').textContent).toContain('flux');
 
     const sampler = one('f-sampler') as HTMLSelectElement;
     expect(sampler.tagName).toBe('SELECT');
@@ -639,12 +639,12 @@ describe('ParamForm', () => {
   it('selects show the current model and preset', () => {
     const { store, fixture, one } = render(ParamForm);
     fixture.detectChanges();
-    expect((one('f-model') as HTMLSelectElement).value).toBe('flux-lora');
+    expect((one('f-model') as HTMLSelectElement).value).toBe('flux');
     expect((one('f-preset') as HTMLSelectElement).value).toBe('realistic');
 
-    store.form.update((f) => ({ ...f, preset: 'fast', model: 'flux' }));
+    store.form.update((f) => ({ ...f, preset: 'fast', model: 'qwen' }));
     fixture.detectChanges();
-    expect((one('f-model') as HTMLSelectElement).value).toBe('flux');
+    expect((one('f-model') as HTMLSelectElement).value).toBe('qwen');
     expect((one('f-preset') as HTMLSelectElement).value).toBe('fast');
 
     store.form.update((f) => {
@@ -656,11 +656,10 @@ describe('ParamForm', () => {
     expect((one('f-preset') as HTMLSelectElement).value).toBe('');
   });
 
-  it('renders one control per configured LoRA entry and shows a hint without entries', () => {
+  it('renders one control per configured LoRA entry and no group without entries', () => {
     const { store, fixture, all, one } = render(ParamForm);
     fixture.detectChanges();
-    expect(all('group-lora')).toHaveLength(1);
-    expect(one('no-loras').textContent).toContain('No LoRAs configured');
+    expect(all('group-lora')).toHaveLength(0);
     expect(all('f-lora2-on')).toHaveLength(0);
 
     store.loras.set([
@@ -670,7 +669,7 @@ describe('ParamForm', () => {
     store.form.set(store.defaultForm());
     fixture.detectChanges();
 
-    expect(one('no-loras')).toBeUndefined();
+    expect(all('group-lora')).toHaveLength(1);
     const detail = one('f-lora_detail') as HTMLInputElement;
     expect(detail.value).toBe('0.5');
     // #43: name and field live in the two cells of one grid row

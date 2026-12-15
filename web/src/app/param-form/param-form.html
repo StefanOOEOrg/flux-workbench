@@ -222,14 +222,12 @@
   </div>
 </details>
 
-<details data-testid="group-lora" class="group">
-  <summary>
-    <span class="t">LoRA</span>
-    <span class="sum" data-testid="sum-lora">{{ groupSummary('lora') }}</span>
-  </summary>
-  @if (store.loras().length === 0) {
-    <p class="hint" data-testid="no-loras">No LoRAs configured</p>
-  } @else {
+@if (store.loras().length > 0) {
+  <details data-testid="group-lora" class="group">
+    <summary>
+      <span class="t">LoRA</span>
+      <span class="sum" data-testid="sum-lora">{{ groupSummary('lora') }}</span>
+    </summary>
     <div class="lora">
       @for (view of loraViews(); track view.key) {
         <div class="lora-row" [attr.data-testid]="'lora-row-' + view.key">
@@ -262,6 +260,5 @@
         </div>
       }
     </div>
-    <div class="hint">only with model “flux-lora”</div>
-  }
-</details>
+  </details>
+}

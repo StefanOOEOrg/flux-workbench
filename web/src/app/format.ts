@@ -18,7 +18,7 @@ export function projectLabel(id: string): { name: string; date: string } {
 /**
  * One-line summary of a group of form values for a collapsed parameter group.
  * Join the non-empty `parts` with `' · '`; `null`, `undefined` and `''` parts are skipped.
- * Example: `summary(['flux-lora', undefined, '1024×1024'])` -> `'flux-lora · 1024×1024'`.
+ * Example: `summary(['flux', undefined, '1024×1024'])` -> `'flux · 1024×1024'`.
  * All parts empty -> `empty` (default `'Defaults'`).
  */
 export function summary(parts: (string | null | undefined)[], empty = 'Defaults'): string {
